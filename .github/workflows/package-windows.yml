@@ -1,0 +1,33 @@
+# Windows 免安装版：手动触发，或推 v* tag 时自动打包。产物在 Actions 页面的 Artifacts 里（保留 30 天）。
+name: package-windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # git describe 需要 tag
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        shell: pwsh
+        run: ./packaging/build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbench-win64
+          path: |
+            packaging/dist/*.zip
+            packaging/dist/*.sha256
+          retention-days: 30
+          compression-level: 0

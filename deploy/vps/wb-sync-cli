@@ -1,0 +1,7 @@
+#!/bin/sh
+# /usr/local/bin/wb-sync —— 以 wbsync 用户运行同步服务命令行（需要 root）。
+# 例：wb-sync token add company-pc --out /var/lib/wb-sync/tokens/company-pc.txt
+set -a
+. /etc/wb-sync.env
+set +a
+cd /opt/wb-sync && exec runuser -u wbsync -- /opt/wb-sync/venv/bin/python -m wb_sync "$@"

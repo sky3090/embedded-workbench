@@ -1,0 +1,16 @@
+[Unit]
+Description=Workbench sync database backup (keeps 30)
+
+[Service]
+Type=oneshot
+User=wbsync
+Group=wbsync
+EnvironmentFile=/etc/wb-sync.env
+WorkingDirectory=/opt/wb-sync
+ExecStart=/opt/wb-sync/venv/bin/python -m wb_sync backup --keep 30
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/wb-sync

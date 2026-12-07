@@ -1,0 +1,13 @@
+node_modules/
+frontend/dist/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+data/
+*.db
+.DS_Store
+.env
+workbench.env
+*.tsbuildinfo
+packaging/build/
+packaging/dist/

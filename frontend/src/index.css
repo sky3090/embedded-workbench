@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* 配色：深色侧栏 + 浅色内容区 + 橙红强调色 */
+@theme {
+  --color-accent: #e4572e;
+  --color-accent-soft: #fdece6;
+  --color-side: #22272a;
+  --color-side-hover: #2c3236;
+  --color-side-active: #333a3e;
+  --color-side-text: #c7ccd0;
+  --color-side-muted: #7b8388;
+  --color-canvas: #f4f4f1;
+  --color-line: #e6e4df;
+  --color-ink: #1c1e20;
+  --color-muted: #868b90;
+  --color-hero: #2a2f32;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "SF Mono", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+
+/* 细滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9c7c2 transparent;
+}
+.scroll-dark {
+  scrollbar-color: #444b50 transparent;
+}

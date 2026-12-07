@@ -1,0 +1,32 @@
+[Unit]
+Description=Workbench data sync service (wb-sync)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wbsync
+Group=wbsync
+EnvironmentFile=/etc/wb-sync.env
+WorkingDirectory=/opt/wb-sync
+ExecStart=/opt/wb-sync/venv/bin/python -m wb_sync serve
+Restart=on-failure
+RestartSec=3
+UMask=0027
+MemoryMax=512M
+# 加固：只能写数据目录
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/wb-sync
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
